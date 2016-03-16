@@ -109,7 +109,7 @@ You may augment the Module to add your own custom functions.
 
 Check out the [Balls Module](https://github.com/2xAA/modV/blob/master/modules/Ball.js) for a good example of this.
 
-```
+```JavaScript
 // Larger local function
 myModule.customFunction = function() {
 	alert("I'm a custom function.");
@@ -119,9 +119,8 @@ myModule.customFunction = function() {
 ### Register Module
 To finish adding your Module to modV you must register it to the modV instance like so:
 
-```
+```JavaScript
 modV.register(myModule);
-
 ```
 
 ### File Format
