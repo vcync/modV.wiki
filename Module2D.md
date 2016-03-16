@@ -1,5 +1,3 @@
-#Module2D
-
 Module2D utilises the HTML5 Canvas API.
 
 Take a look at the [Polygon Module](https://github.com/2xAA/modV/blob/master/modules/DemoNew.js) for a simple example of  Module2D.
