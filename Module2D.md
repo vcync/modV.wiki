@@ -23,7 +23,7 @@ settings.info = {
 	version: 0.1, 				// Version of Module
 	meyda: [], 					// Audio features
 	previewWithOutput: false 	// Show Gallery preview with current output mixed or not
-	scripts: []					/* Array of String paths to JS files your module requires
+	scripts: []					/* Array of String paths to JS files your module requires.
 								   This delays the registering of the module until all
 								   external scripts are loaded. These scripts are not
 								   sandboxed, so be selective with the files you load in */
