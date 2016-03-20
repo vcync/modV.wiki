@@ -42,7 +42,7 @@ The draw function takes in 7 arguments:
 |meyda		|[Meyda](github.com/hughrawlinson/meyda)						|The initialised Meyda object (for Windowing functions mainly)|
 |delta		|[DOMHighResTimeStamp](https://developer.mozilla.org/en-US/docs/Web/API/DOMHighResTimeStamp)		|Returned by the requestAnimationFrame call|
 |bpm		|[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)						|The approximate BPM of the audio source returned from [BeatDetektor](https://github.com/cjcliffe/beatdetektor)|
-|kick		|[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)|The Bass Kick detection exposed by [BeatDetektor](https://github.com/cjcliffe/beatdetektor)|
+|kick		|[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)|The Bass Kick detection exposed by [BeatDetektor](https://github.com/cjcliffe/beatdetektor). True if kick, false otherwise.|
 
 
 ```JavaScript
