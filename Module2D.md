@@ -42,10 +42,11 @@ The draw function takes in 7 arguments:
 |meyda		|[Meyda](github.com/hughrawlinson/meyda)						|The initialised Meyda object (for Windowing functions mainly)|
 |delta		|[DOMHighResTimeStamp](https://developer.mozilla.org/en-US/docs/Web/API/DOMHighResTimeStamp)		|Returned by the requestAnimationFrame call|
 |bpm		|[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)						|The approximate BPM of the audio source returned from [BeatDetektor](https://github.com/cjcliffe/beatdetektor)|
+|kick		|[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)|The Bass Kick detection exposed by [BeatDetektor](https://github.com/cjcliffe/beatdetektor)|
 
 
 ```JavaScript
-settings.draw = function(canvas, ctx, video, features, meyda, delta, bpm) {
+settings.draw = function(canvas, ctx, video, features, meyda, delta, bpm, kick) {
 	// Example code
 	var size = features['rms'] * 10 * this.intensity;
 	var position = (canvas.width / 2) - (width/2);
@@ -126,7 +127,7 @@ modV.register(myModule);
 ```
 
 ### File Format
-Modules must be saved as JavaScript files in the 'module' folder with the extention '.modV.js' for modV to discover them.
+Modules must be saved as JavaScript files in the 'module' folder with the extension '.modV.js' for modV to discover them.
 
 ###Module2D.getSettings()
 Returns the settings Object.
