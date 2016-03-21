@@ -25,14 +25,17 @@ var module = new modV.Module3D({
 });
 ```
 
-Within modV's global loop the ```texture.needsUpdate = true;``` will be called for the ```material```.
+Within modV's global loop ```texture.needsUpdate = true;``` will be called for the ```material```.
 
-```material``` will be
+```material``` will be:  
 
 ```JavaScript
-var material = new THREE.MeshBasicMaterial({ map: texture });
+var material = new THREE.MeshBasicMaterial({
+	map: texture,
+	side: THREE.DoubleSide
+});
 ```
 
 ```texture``` will also be provided if custom materials are required.
 
-modV will switch the scene and camera of THREE.js per Module3D.
+modV will switch the scene and camera of THREE.js per Module3D instance.
