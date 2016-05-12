@@ -7,5 +7,8 @@
 * [Module3D (proposal)](https://github.com/2xAA/modV/wiki/Module3D)
 * [ModuleShader](https://github.com/2xAA/modV/wiki/ModuleShader)
 
+## UI Reference
+* [ModuleGroup (proposal)](https://github.com/2xAA/modV/wiki/ModuleGroup)
+
 ## Examples
 (in progress)
