@@ -1,18 +1,34 @@
 Module2D utilises the HTML5 Canvas API.
 
-Take a look at the [Polygon Module](https://github.com/2xAA/modV/blob/master/modules/DemoNew.js) for a simple example of  Module2D.
+Take a look at the [Polygon Module](https://github.com/2xAA/modV/blob/master/modules/Polygon.js) for a simple example of  Module2D.
 
 ## Using Module2D
 
 To create a module using Module2D, we must first initialise a new instance
 
 ```JavaScript
-var myModule = new modV.Module2D(settings);
+class myModule extends modV.Module2D {
+	constructor() {
+		super(settings);
+	}
+
+	init() {
+
+	}
+
+	resize() {
+
+	}
+
+	draw() {
+
+	}
+}
 ```
 
-In our settings object we provide information and functions to our Module.
+In our settings object we provide information about our Module.
 
-We must provide the info and draw objects to our Module at least.
+We must provide the Module info.
 
 ### settings.info
 
@@ -30,7 +46,7 @@ settings.info = {
 };
 ```
 
-### settings.draw
+### Module2D.draw()
 The draw function takes in 7 arguments:
 
 |Argument	|Type						|Info	|
@@ -46,7 +62,7 @@ The draw function takes in 7 arguments:
 
 
 ```JavaScript
-settings.draw = function(canvas, ctx, video, features, meyda, delta, bpm, kick) {
+draw(canvas, ctx, video, features, meyda, delta, bpm, kick) {
 	// Example code
 	var size = features['rms'] * 10 * this.intensity;
 	var position = (canvas.width / 2) - (width/2);
@@ -56,7 +72,7 @@ settings.draw = function(canvas, ctx, video, features, meyda, delta, bpm, kick) 
 
 ```
 
-### settings.init
+### Module2D.init()
 We can also set an initialisation function which is called upon the Module's creation in the active list.
 
 The init function takes in 1 argument:
@@ -66,14 +82,14 @@ The init function takes in 1 argument:
 |canvas		|[HTMLCanvasElement](https://developer.mozilla.org/en/docs/Web/API/HTMLCanvasElement)			|Main Canvas drawn to within modV|
 
 ```JavaScript
-settings.init = function(canvas) {
+init(canvas) {
 	// Example code
 	this.intensity = 15;
 	this.currentColor = "red";
 };
 ```
 
-### settings.resize
+### Module2D.resize()
 We use the resize function to monitor viewPort size changes. This is useful if you're managing another canvas within your Module, for example.
 
 The init function takes in 1 argument:
@@ -83,40 +99,49 @@ The init function takes in 1 argument:
 |canvas		|[HTMLCanvasElement](https://developer.mozilla.org/en/docs/Web/API/HTMLCanvasElement)			|Main Canvas drawn to within modV|
 
 ```JavaScript
-settings.resize = function(canvas) {
+resize(canvas) {
 	// ...resize code
 };
 ```
 
 ### Module2D.add()
-This method allows you to attach UI controls to the Module to modify public variables.
+This method allows you to attach UI controls to the Module to modify public variables.  
+You can add controls in the contructor function.
 
 You may either add controls one by one such as:
 
 ```JavaScript
-myModule.add(new modV.CheckboxControl(controlSettings));
+constructor() {
+	super(settings);
+	
+	this.add(new modV.CheckboxControl(controlSettings));
+}
 ```
 
 Or use an array:
 
 ```JavaScript
-var controls = [];
-controls.push(new modV.CheckboxControl(controlSettings));
-controls.push(new modV.RangeControl(otherControlSettings));
-myModule.add(controls);
+constructor() {
+	super(settings);
+
+	var controls = [];
+	controls.push(new modV.CheckboxControl(controlSettings));
+	controls.push(new modV.RangeControl(otherControlSettings));
+	this.add(controls);
+}
 ```
 For more information on modV Controls, please check out the Controls page.
 
 ### Adding methods
-You may augment the Module to add your own custom functions.
+You may add your own custom functions to the class.
 
 Check out the [Balls Module](https://github.com/2xAA/modV/blob/master/modules/Ball.js) for a good example of this.
 
 ```JavaScript
-// Larger local function
-myModule.customFunction = function() {
-	alert("I'm a custom function.");
-};
+
+	customFunction() {
+		alert("I'm a custom function.");
+	}
 ```
 
 ### Register Module
@@ -126,8 +151,7 @@ To finish adding your Module to modV you must register it to the modV instance l
 modV.register(myModule);
 ```
 
+This must be done outside of the class.
+
 ### File Format
 Modules must be saved as JavaScript files in the 'module' folder with the extension '.modV.js' for modV to discover them.
-
-###Module2D.getSettings()
-Returns the settings Object.
