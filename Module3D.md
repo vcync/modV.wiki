@@ -1,41 +1,216 @@
-Module3D utilises WebGL via THREE.js.
+Module3D utilises WebGL via [THREE.js](https://threejs.org/).
 
-## Proposed Module3D
+Take a look at the [3D Module](https://github.com/2xAA/modV/blob/master/modules/3D.js) for an example of Module3D.
+
+## Module3D
+
+To create a module using Module3D, we must first initialise a new instance
 
 ```JavaScript
-var module = new modV.Module3D({
-	info: {
-		// usual info stuff
-	},
-	init: function(scene, camera, material, texture) {
-		camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 1, 1000);
-		camera.position.z = 400;
-		
-		this.geometry = new THREE.IcosahedronGeometry( 5, 0 );
-		this.ico = new THREE.Mesh(this.geometry, material);
-		scene.add(this.ico);
-	},
-	draw: function(scene, camera, material, texture, features, video, bpm, etc..) {
-		this.ico.rotation.x += 0.005;
-		this.ico.rotation.y += 0.01;
-		var scale = 1+features.rms;
-		this.ico.scale.set(scale, scale, scale);
+class myModule extends modV.Module3D {
+	constructor() {
+		super(settings);
 	}
-	
-});
+
+	init() {
+
+	}
+
+	resize() {
+
+	}
+
+	draw() {
+
+	}
+}
 ```
 
-Within modV's global loop ```texture.needsUpdate = true;``` will be called for the ```material```.
+In our settings object we provide information about our Module.
 
-```material``` will be:  
+We must provide the Module info.
+
+### settings.info
 
 ```JavaScript
-var material = new THREE.MeshBasicMaterial({
-	map: texture,
-	side: THREE.DoubleSide
-});
+settings.info = {
+	name: 'My Module',			// Name of the Module
+	author: '2xAA', 			// Author of Module
+	version: 0.1, 				// Version of Module
+	meyda: [], 					// Audio features
+	previewWithOutput: false 	// Show Gallery preview with current output mixed or not
+	scripts: []					/* Array of String paths to JS files your module requires.
+								   This delays the registering of the module until all
+								   external scripts are loaded. These scripts are not
+								   sandboxed, so be selective with the files you load in */
+};
 ```
 
-```texture``` will also be provided if custom materials are required.
+### Module3D.init()
+The init function is passed 4 arguments:
 
-modV will switch the scene and camera of THREE.js per Module3D instance.
+|Argument	|Type						|Info	|
+|---		|---						|---	|
+|canvas		|[HTMLCanvasElement](https://developer.mozilla.org/en/docs/Web/API/HTMLCanvasElement)			|Main Canvas drawn to within modV|
+|scene		|[THREE.Scene](https://threejs.org/docs/#Reference/Scenes/Scene)			|New Scene generated for the Module|
+|material	|[Three.MeshBasicMaterial](https://threejs.org/docs/?q=material#Reference/Materials/MeshBasicMaterial)			|Using the modV Canvas texture as a map and the sides set to ```THREE.DoubleSide```|
+|texture	|[Three.Texture](https://threejs.org/docs/?q=text#Reference/Textures/Texture)|modV's main Canvas as a Texture|
+
+```JavaScript
+init(canvas, scene, material, texture) {
+	
+	var camera;
+	// code to set up camera...
+	
+	this.geometry = new THREE.SphereGeometry( 5, 32, 32 );
+	this.sphere = new THREE.Mesh(this.geometry, material);
+	scene.add(this.sphere);
+
+	this.setScene(scene);
+	this.setCamera(camera);
+}
+```
+
+### Module3D.draw()
+The draw function is passed 5 arguments:
+
+|Argument	|Type						|Info	|
+|---		|---						|---	|
+|scene		|[THREE.Scene](https://threejs.org/docs/#Reference/Scenes/Scene)			|The Scene set by setScene() or the Scene generated on the Module's creation|
+|camera		|[THREE.Camera](https://threejs.org/docs/?q=camera#Reference/Cameras/Camera)			|The Camera set by setCamera() or null|
+|material	|[Three.MeshBasicMaterial](https://threejs.org/docs/?q=material#Reference/Materials/MeshBasicMaterial)			|Using the modV Canvas texture as a map and the sides set to ```THREE.DoubleSide```|
+|texture	|[Three.Texture](https://threejs.org/docs/?q=text#Reference/Textures/Texture)|modV's main Canvas as a Texture|
+|features	|[Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)|Features requested by modules returned by Meyda|
+
+```JavaScript
+draw(scene, camera, material, texture, features) {
+
+	var obj = this.sphere;
+	
+	obj.rotation.x += this.speed * 0.005;
+	obj.rotation.y += this.speed * 0.01;
+	var scale = this.size + features.rms;
+	obj.scale.set(scale, scale, scale);
+}
+```
+
+### Module3D.resize()
+We use the resize function to monitor viewPort size changes. This is useful if you're managing Cameras or another canvas within your Module, for example.
+
+The resize function is passed 5 arguments:
+
+|Argument	|Type						|Info	|
+|---		|---						|---	|
+|canvas		|[HTMLCanvasElement](https://developer.mozilla.org/en/docs/Web/API/HTMLCanvasElement)			|Main Canvas drawn to within modV|
+|scene		|[THREE.Scene](https://threejs.org/docs/#Reference/Scenes/Scene)			|The Scene set by setScene() or the Scene generated on the Module's creation|
+|camera		|[THREE.Camera](https://threejs.org/docs/?q=camera#Reference/Cameras/Camera)			|The Camera set by setCamera() or null|
+|material	|[Three.MeshBasicMaterial](https://threejs.org/docs/?q=material#Reference/Materials/MeshBasicMaterial)			|Using the modV Canvas texture as a map and the sides set to ```THREE.DoubleSide```|
+|texture	|[Three.Texture](https://threejs.org/docs/?q=text#Reference/Textures/Texture)|modV's main Canvas as a Texture|
+
+```JavaScript
+resize(canvas, scene, camera, material, texture) {
+	var WIDTH = canvas.width,
+		HEIGHT = canvas.height;
+
+	var ratio = WIDTH / HEIGHT;
+	var zoom = camera.top;
+	var newWidth = zoom * ratio;
+	
+	// update orthographic camera
+	
+	camera.left = -Math.abs(newWidth);
+	camera.right = newWidth;
+	camera.bottom = -Math.abs(zoom);
+	
+	camera.updateProjectionMatrix();
+}
+```
+
+### Module3D.setScene(scene)
+setScene is used to set the Module's Scene to use while drawing.  
+Typically this should be used within the init function, but can be used anywhere within the Module3D Class.
+
+The setScene function recieves 1 argument:
+
+|Argument	|Type						|Info	|
+|---		|---						|---	|
+|scene		|[THREE.Scene](https://threejs.org/docs/#Reference/Scenes/Scene)||
+
+### Module3D.getScene()
+getScene is used to get the Module's Scene set by setScene() or the Scene generated on the Module's creation.
+
+The getScene function returns:
+
+|Argument	|Type						|Info	|
+|---		|---						|---	|
+|scene		|[THREE.Scene](https://threejs.org/docs/#Reference/Scenes/Scene)||
+
+### Module3D.setCamera(camera)
+setScene is used to set the Module's Camera to use while drawing.  
+Typically this should be used within the init function, but can be used anywhere within the Module3D Class.
+
+The setCamera function recieves 1 argument:
+
+|Argument	|Type						|Info	|
+|---		|---						|---	|
+|camera		|[THREE.Camera](https://threejs.org/docs/?q=camera#Reference/Cameras/Camera)|Can be any type of Three compatible camera|
+
+### Module3D.getCamera()
+getCamera is used to get the Module's Camera set by setCamera().
+
+The getCamera function returns:
+
+|Argument	|Type						|Info	|
+|---		|---						|---	|
+|camera		|[THREE.Camera](https://threejs.org/docs/?q=camera#Reference/Cameras/Camera)|Can be any type of Three compatible camera|
+
+### Module3D.add()
+This method allows you to attach UI controls to the Module to modify public variables.  
+You can add controls in the contructor function.
+
+You may either add controls one by one such as:
+
+```JavaScript
+constructor() {
+	super(settings);
+	
+	this.add(new modV.CheckboxControl(controlSettings));
+}
+```
+
+Or use an array:
+
+```JavaScript
+constructor() {
+	super(settings);
+
+	var controls = [];
+	controls.push(new modV.CheckboxControl(controlSettings));
+	controls.push(new modV.RangeControl(otherControlSettings));
+	this.add(controls);
+}
+```
+For more information on modV Controls, please check out the Controls page.
+
+### Adding methods
+You may add your own custom functions to the class.
+
+Check out the [Balls Module](https://github.com/2xAA/modV/blob/master/modules/Ball.js) for a good example of this.
+
+```JavaScript
+	customFunction() {
+		alert("I'm a custom function.");
+	}
+```
+
+### Register Module
+To finish adding your Module to modV you must register it to the modV instance like so:
+
+```JavaScript
+modV.register(myModule);
+```
+
+This must be done outside of the class.
+
+### File Format
+Modules must be saved as JavaScript files in the 'module' folder with the extension '.modV.js' for modV to discover them.

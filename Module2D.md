@@ -47,7 +47,7 @@ settings.info = {
 ```
 
 ### Module2D.draw()
-The draw function takes in 7 arguments:
+The draw function is passed 8 arguments:
 
 |Argument	|Type						|Info	|
 |---		|---						|---	|
@@ -75,7 +75,7 @@ draw(canvas, ctx, video, features, meyda, delta, bpm, kick) {
 ### Module2D.init()
 We can also set an initialisation function which is called upon the Module's creation in the active list.
 
-The init function takes in 1 argument:
+The init function is passed 1 argument:
 
 |Argument	|Type						|Info	|
 |---		|---						|---	|
@@ -92,7 +92,7 @@ init(canvas) {
 ### Module2D.resize()
 We use the resize function to monitor viewPort size changes. This is useful if you're managing another canvas within your Module, for example.
 
-The init function takes in 1 argument:
+The init function is passed 1 argument:
 
 |Argument	|Type						|Info	|
 |---		|---						|---	|
