@@ -3,19 +3,36 @@ ModuleShader utilises the WebGL API, specifically GLSL.
 Take a look at the [Kaleidoscope module](https://github.com/2xAA/modV/blob/master/modules/Kaleidoscope.js) for a simple example of ModuleShader.
 
 *For now, modV's ModuleShaders only really focus on the Fragment Shader.  
-The Vertex Shader can be used, but only a 2 poly rectangle is available.*
+The Vertex Shader can be used, but only a 2 poly rectangle is available.  
+For Vertex Shaders, you can use Module3D with THREE.js.*
 
 ## Using ModuleShader
 
 To create a module using ModuleShader, we must first initialise a new instance
 
 ```JavaScript
-var myModule = new modV.ModuleShader(settings);
+class myModule extends modV.ModuleShader {
+	constructor() {
+		super(settings);
+	}
+
+	init() {
+
+	}
+
+	resize() {
+
+	}
+
+	draw() {
+
+	}
+}
 ```
 
-In our settings object we provide information and functions to our Module.
+In our settings object we provide information about our Module.
 
-We must provide the info object to our Module.
+We must provide the Module info.
 
 ### settings.info
 
@@ -70,27 +87,33 @@ The Fragment Shader:
 
 ```
 
-### ModuleShader.add()
-This method allows you to attach UI controls to the Module to modify public variables.
+### Module2D.add()
+This method allows you to attach UI controls to the Module to modify public variables.  
+You can add controls in the contructor function.
 
 You may either add controls one by one such as:
 
 ```JavaScript
-myModule.add(new modV.CheckboxControl(controlSettings));
+constructor() {
+	super(settings);
+	
+	this.add(new modV.CheckboxControl(controlSettings));
+}
 ```
 
 Or use an array:
 
 ```JavaScript
-var controls = [];
-controls.push(new modV.CheckboxControl(controlSettings));
-controls.push(new modV.RangeControl(otherControlSettings));
-myModule.add(controls);
+constructor() {
+	super(settings);
+
+	var controls = [];
+	controls.push(new modV.CheckboxControl(controlSettings));
+	controls.push(new modV.RangeControl(otherControlSettings));
+	this.add(controls);
+}
 ```
 For more information on modV Controls, please check out the Controls page.
-
-### ModuleShader.getSettings()
-Returns the settings Object.
 
 ### Register Module
 To finish adding your Module to modV you must register it to the modV instance like so:
@@ -99,8 +122,10 @@ To finish adding your Module to modV you must register it to the modV instance l
 modV.register(myModule);
 ```
 
+This must be done outside of the class.
+
 ### File Format
-Modules must be saved as JavaScript files in the 'module' folder with the extention '.modV.js' for modV to discover them.
+Modules must be saved as JavaScript files in the 'module' folder with the extension '.modV.js' for modV to discover them.
 
 ### Available Uniforms
 
@@ -108,7 +133,8 @@ Currently, modV provides the following Uniform variables as standard:
 
 | Variable | Info |
 |---|---|
-| u_delta | The Delta value from modV's main requestAnimationFrame loop |
-| u_modVCanvas | modV's main Canvas as a texture (use sampler2D) |
-| u_time | The same as u_delta (for compatibility, need to find a list of common uniforms) |
-| a_position | Vertex Position |
+| u_delta | The Delta value from modV's main requestAnimationFrame loop (uniform1f) |
+| u_time | The same as u_delta (uniform1f) (for compatibility, need to find a list of common uniforms) |
+| u_modVCanvas | modV's main Canvas as a sampler location (uniform1i) (for use with sampler2D) |
+| a_position | Vertex Position (vertexAttribPointer) |
+| u_resolution | modV's current Canvas resolution as vec2. width,height (uniform2f) |
