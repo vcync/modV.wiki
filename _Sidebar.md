@@ -12,7 +12,7 @@
 * [TextControl](https://github.com/2xAA/modV/wiki/TextControl)
 
 ## UI Reference
-* [ModuleGroup (proposal)](https://github.com/2xAA/modV/wiki/ModuleGroup)
+(in progress)
 
 ## Examples
 (in progress)
