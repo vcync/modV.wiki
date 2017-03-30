@@ -3,7 +3,7 @@
 
 ## API Reference
 * [Global Methods](https://github.com/2xAA/modV/wiki/Global+Methods)
-* [Events] (https://github.com/2xAA/modV/wiki/Events)
+* [Events](https://github.com/2xAA/modV/wiki/Events)
 * [Module2D](https://github.com/2xAA/modV/wiki/Module2D)
 * [Module3D](https://github.com/2xAA/modV/wiki/Module3D)
 * [ModuleShader](https://github.com/2xAA/modV/wiki/ModuleShader)
