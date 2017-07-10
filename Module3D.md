@@ -8,21 +8,21 @@ To create a module using Module3D, we must first initialise a new instance
 
 ```JavaScript
 class myModule extends modV.Module3D {
-	constructor() {
-		super(settings);
-	}
+  constructor() {
+    super(settings);
+  }
 
-	init() {
+  init() {
 
-	}
+  }
 
-	resize() {
+  resize() {
 
-	}
+  }
 
-	draw() {
+  draw() {
 
-	}
+  }
 }
 ```
 
@@ -34,63 +34,62 @@ We must provide the Module info.
 
 ```JavaScript
 settings.info = {
-	name: 'My Module',			// Name of the Module
-	author: '2xAA', 			// Author of Module
-	version: 0.1, 				// Version of Module
-	meyda: [], 					// Audio features
-	previewWithOutput: false 	// Show Gallery preview with current output mixed or not
-	scripts: []					/* Array of String paths to JS files your module requires.
-								   This delays the registering of the module until all
-								   external scripts are loaded. These scripts are not
-								   sandboxed, so be selective with the files you load in */
+  name: 'My Module',        // Name of the Module
+  author: '2xAA',           // Author of Module
+  version: 0.1,             // Version of Module
+  meyda: [],                // Audio features
+  previewWithOutput: false  // Show Gallery preview with current output mixed or not
+  scripts: []               /* Array of String paths to JS files your module requires.
+                               This delays the registering of the module until all
+                               external scripts are loaded. These scripts are not
+                               sandboxed, so be selective with the files you load in */
 };
 ```
 
 ### Module3D.init()
 The init function is passed 4 arguments:
 
-|Argument	|Type						|Info	|
-|---		|---						|---	|
-|canvas		|[HTMLCanvasElement](https://developer.mozilla.org/en/docs/Web/API/HTMLCanvasElement)			|Main Canvas drawn to within modV|
-|scene		|[THREE.Scene](https://threejs.org/docs/#Reference/Scenes/Scene)			|New Scene generated for the Module|
-|material	|[Three.MeshBasicMaterial](https://threejs.org/docs/?q=material#Reference/Materials/MeshBasicMaterial)			|Using the modV Canvas texture as a map and the sides set to ```THREE.DoubleSide```|
-|texture	|[Three.Texture](https://threejs.org/docs/?q=text#Reference/Textures/Texture)|modV's main Canvas as a Texture|
+|Argument |Type           |Info |
+|---    |---            |---  |
+|canvas   |[HTMLCanvasElement](https://developer.mozilla.org/en/docs/Web/API/HTMLCanvasElement)     |Main Canvas drawn to within modV|
+|scene    |[THREE.Scene](https://threejs.org/docs/#Reference/Scenes/Scene)      |New Scene generated for the Module|
+|material |[Three.MeshBasicMaterial](https://threejs.org/docs/?q=material#Reference/Materials/MeshBasicMaterial)      |Using the modV Canvas texture as a map and the sides set to ```THREE.DoubleSide```|
+|texture  |[Three.Texture](https://threejs.org/docs/?q=text#Reference/Textures/Texture)|modV's main Canvas as a Texture|
 
 ```JavaScript
 init(canvas, scene, material, texture) {
-	
-	var camera;
-	// code to set up camera...
-	
-	this.geometry = new THREE.SphereGeometry( 5, 32, 32 );
-	this.sphere = new THREE.Mesh(this.geometry, material);
-	scene.add(this.sphere);
+  
+  const camera;
+  // code to set up camera...
+  
+  this.geometry = new THREE.SphereGeometry( 5, 32, 32 );
+  this.sphere = new THREE.Mesh(this.geometry, material);
+  scene.add(this.sphere);
 
-	this.setScene(scene);
-	this.setCamera(camera);
+  this.setScene(scene);
+  this.setCamera(camera);
 }
 ```
 
 ### Module3D.draw()
 The draw function is passed 5 arguments:
 
-|Argument	|Type						|Info	|
-|---		|---						|---	|
-|scene		|[THREE.Scene](https://threejs.org/docs/#Reference/Scenes/Scene)			|The Scene set by setScene() or the Scene generated on the Module's creation|
-|camera		|[THREE.Camera](https://threejs.org/docs/?q=camera#Reference/Cameras/Camera)			|The Camera set by setCamera() or null|
-|material	|[Three.MeshBasicMaterial](https://threejs.org/docs/?q=material#Reference/Materials/MeshBasicMaterial)			|Using the modV Canvas texture as a map and the sides set to ```THREE.DoubleSide```|
-|texture	|[Three.Texture](https://threejs.org/docs/?q=text#Reference/Textures/Texture)|modV's main Canvas as a Texture|
-|features	|[Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)|Features requested by modules returned by Meyda|
+|Argument |Type           |Info |
+|---    |---            |---  |
+|scene    |[THREE.Scene](https://threejs.org/docs/#Reference/Scenes/Scene)      |The Scene set by setScene() or the Scene generated on the Module's creation|
+|camera   |[THREE.Camera](https://threejs.org/docs/?q=camera#Reference/Cameras/Camera)      |The Camera set by setCamera() or null|
+|material |[Three.MeshBasicMaterial](https://threejs.org/docs/?q=material#Reference/Materials/MeshBasicMaterial)      |Using the modV Canvas texture as a map and the sides set to ```THREE.DoubleSide```|
+|texture  |[Three.Texture](https://threejs.org/docs/?q=text#Reference/Textures/Texture)|modV's main Canvas as a Texture|
+|features |[Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)|Features requested by modules returned by Meyda|
 
 ```JavaScript
 draw(scene, camera, material, texture, features) {
+  const obj = this.sphere;
+  const scale = this.size + features.rms;
 
-	var obj = this.sphere;
-	
-	obj.rotation.x += this.speed * 0.005;
-	obj.rotation.y += this.speed * 0.01;
-	var scale = this.size + features.rms;
-	obj.scale.set(scale, scale, scale);
+  obj.rotation.x += this.speed * 0.005;
+  obj.rotation.y += this.speed * 0.01;
+  obj.scale.set(scale, scale, scale);
 }
 ```
 
@@ -99,30 +98,30 @@ We use the resize function to monitor viewPort size changes. This is useful if y
 
 The resize function is passed 5 arguments:
 
-|Argument	|Type						|Info	|
-|---		|---						|---	|
-|canvas		|[HTMLCanvasElement](https://developer.mozilla.org/en/docs/Web/API/HTMLCanvasElement)			|Main Canvas drawn to within modV|
-|scene		|[THREE.Scene](https://threejs.org/docs/#Reference/Scenes/Scene)			|The Scene set by setScene() or the Scene generated on the Module's creation|
-|camera		|[THREE.Camera](https://threejs.org/docs/?q=camera#Reference/Cameras/Camera)			|The Camera set by setCamera() or null|
-|material	|[Three.MeshBasicMaterial](https://threejs.org/docs/?q=material#Reference/Materials/MeshBasicMaterial)			|Using the modV Canvas texture as a map and the sides set to ```THREE.DoubleSide```|
-|texture	|[Three.Texture](https://threejs.org/docs/?q=text#Reference/Textures/Texture)|modV's main Canvas as a Texture|
+|Argument |Type           |Info |
+|---    |---            |---  |
+|canvas   |[HTMLCanvasElement](https://developer.mozilla.org/en/docs/Web/API/HTMLCanvasElement)     |Main Canvas drawn to within modV|
+|scene    |[THREE.Scene](https://threejs.org/docs/#Reference/Scenes/Scene)      |The Scene set by setScene() or the Scene generated on the Module's creation|
+|camera   |[THREE.Camera](https://threejs.org/docs/?q=camera#Reference/Cameras/Camera)      |The Camera set by setCamera() or null|
+|material |[Three.MeshBasicMaterial](https://threejs.org/docs/?q=material#Reference/Materials/MeshBasicMaterial)      |Using the modV Canvas texture as a map and the sides set to ```THREE.DoubleSide```|
+|texture  |[Three.Texture](https://threejs.org/docs/?q=text#Reference/Textures/Texture)|modV's main Canvas as a Texture|
 
 ```JavaScript
 resize(canvas, scene, camera, material, texture) {
-	var WIDTH = canvas.width,
-		HEIGHT = canvas.height;
+  const WIDTH = canvas.width;
+  const HEIGHT = canvas.height;
 
-	var ratio = WIDTH / HEIGHT;
-	var zoom = camera.top;
-	var newWidth = zoom * ratio;
-	
-	// update orthographic camera
-	
-	camera.left = -Math.abs(newWidth);
-	camera.right = newWidth;
-	camera.bottom = -Math.abs(zoom);
-	
-	camera.updateProjectionMatrix();
+  const ratio = WIDTH / HEIGHT;
+  const zoom = camera.top;
+  const newWidth = zoom * ratio;
+  
+  // update orthographic camera
+  
+  camera.left = -Math.abs(newWidth);
+  camera.right = newWidth;
+  camera.bottom = -Math.abs(zoom);
+  
+  camera.updateProjectionMatrix();
 }
 ```
 
@@ -132,18 +131,18 @@ Typically this should be used within the init function, but can be used anywhere
 
 The setScene function recieves 1 argument:
 
-|Argument	|Type						|Info	|
-|---		|---						|---	|
-|scene		|[THREE.Scene](https://threejs.org/docs/#Reference/Scenes/Scene)||
+|Argument |Type           |Info |
+|---    |---            |---  |
+|scene    |[THREE.Scene](https://threejs.org/docs/#Reference/Scenes/Scene)||
 
 ### Module3D.getScene()
 getScene is used to get the Module's Scene set by setScene() or the Scene generated on the Module's creation.
 
 The getScene function returns:
 
-|Argument	|Type						|Info	|
-|---		|---						|---	|
-|scene		|[THREE.Scene](https://threejs.org/docs/#Reference/Scenes/Scene)||
+|Argument |Type           |Info |
+|---    |---            |---  |
+|scene    |[THREE.Scene](https://threejs.org/docs/#Reference/Scenes/Scene)||
 
 ### Module3D.setCamera(camera)
 setScene is used to set the Module's Camera to use while drawing.  
@@ -151,18 +150,18 @@ Typically this should be used within the init function, but can be used anywhere
 
 The setCamera function recieves 1 argument:
 
-|Argument	|Type						|Info	|
-|---		|---						|---	|
-|camera		|[THREE.Camera](https://threejs.org/docs/?q=camera#Reference/Cameras/Camera)|Can be any type of Three compatible camera|
+|Argument |Type           |Info |
+|---    |---            |---  |
+|camera   |[THREE.Camera](https://threejs.org/docs/?q=camera#Reference/Cameras/Camera)|Can be any type of Three compatible camera|
 
 ### Module3D.getCamera()
 getCamera is used to get the Module's Camera set by setCamera().
 
 The getCamera function returns:
 
-|Argument	|Type						|Info	|
-|---		|---						|---	|
-|camera		|[THREE.Camera](https://threejs.org/docs/?q=camera#Reference/Cameras/Camera)|Can be any type of Three compatible camera|
+|Argument |Type           |Info |
+|---    |---            |---  |
+|camera   |[THREE.Camera](https://threejs.org/docs/?q=camera#Reference/Cameras/Camera)|Can be any type of Three compatible camera|
 
 ### Module3D.add()
 This method allows you to attach UI controls to the Module to modify public variables.  
@@ -172,9 +171,9 @@ You may either add controls one by one such as:
 
 ```JavaScript
 constructor() {
-	super(settings);
-	
-	this.add(new modV.CheckboxControl(controlSettings));
+  super(settings);
+  
+  this.add(new modV.CheckboxControl(controlSettings));
 }
 ```
 
@@ -182,12 +181,12 @@ Or use an array:
 
 ```JavaScript
 constructor() {
-	super(settings);
+  super(settings);
 
-	var controls = [];
-	controls.push(new modV.CheckboxControl(controlSettings));
-	controls.push(new modV.RangeControl(otherControlSettings));
-	this.add(controls);
+  const controls = [];
+  controls.push(new modV.CheckboxControl(controlSettings));
+  controls.push(new modV.RangeControl(otherControlSettings));
+  this.add(controls);
 }
 ```
 For more information on modV Controls, please check out the Controls page.
@@ -198,9 +197,9 @@ You may add your own custom functions to the class.
 Check out the [Balls Module](https://github.com/2xAA/modV/blob/master/modules/Ball.js) for a good example of this.
 
 ```JavaScript
-	customFunction() {
-		alert("I'm a custom function.");
-	}
+customFunction() {
+  alert("I'm a custom function.");
+}
 ```
 
 ### Register Module
