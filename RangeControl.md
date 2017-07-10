@@ -3,15 +3,15 @@
 A Range Control adds a HTML Input with Range type to a Module's generated control panel.
 
 ```JavaScript
-var RangeControl = new modV.RangeControl({
-	variable: 'amount',				// String: local variable within Module to write input value to
-	label: 'Amount',				// String: label displayed for the control
-	min: 0,							// Number: minimum number in range
-	max: 30,						// Number: maximum number in range
-	varType: 'int',					// String: must be "int" or "float"
-	step: 1,						// Number: the amount to increment on each step
-	default: 25 					/* (optional) Number: initiates local variable within Module
-    						   		   (in this case "this.amount") */
+const RangeControl = new modV.RangeControl({
+  variable: 'amount',    // String: local variable within Module to write input value to
+  label: 'Amount',       // String: label displayed for the control
+  min: 0,                // Number: minimum number in range
+  max: 30,               // Number: maximum number in range
+  varType: 'int',        // String: must be "int" or "float"
+  step: 1,               // Number: the amount to increment on each step
+  default: 25            /* (optional) Number: initiates local variable within Module
+                            (in this case "this.amount") */
 });
 ```
 
