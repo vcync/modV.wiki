@@ -12,21 +12,21 @@ To create a module using ModuleShader, we must first initialise a new instance
 
 ```JavaScript
 class myModule extends modV.ModuleShader {
-	constructor() {
-		super(settings);
-	}
+  constructor() {
+    super(settings);
+  }
 
-	init() {
+  init() {
 
-	}
+  }
 
-	resize() {
+  resize() {
 
-	}
+  }
 
-	draw() {
+  draw() {
 
-	}
+  }
 }
 ```
 
@@ -38,17 +38,18 @@ We must provide the Module info.
 
 ```JavaScript
 settings.info = {
-	name: 'My Module',			// REQUIRED: Name of the Module
-	author: '2xAA', 			// Author of Module
-	version: 0.1, 				// Version of Module
-	meyda: [], 					// Audio features passed to the Module as Uniform variables
-	scripts: [],				/* Array of String paths to JS files your module requires.
-								   This delays the registering of the module until all
-								   external scripts are loaded. These scripts are not
-								   sandboxed, so be selective with the files you load in */
-	uniforms: {},				// Three.JS style Uniform variables (thanks Mr. Doob!)
-	shaderFile: "" 				/* REQUIRED: String path to HTML file within modules directory 
-								   with shader script tags */
+  name: 'My Module',        // REQUIRED: Name of the Module
+  author: '2xAA',           // Author of Module
+  version: 0.1,             // Version of Module
+  meyda: [],                // Audio features passed to the Module as Uniform variables
+  scripts: [],              /* Array of String paths to JS files your module requires.
+                               This delays the registering of the module until all
+                               external scripts are loaded. These scripts are not
+                               sandboxed, so be selective with the files you load in */
+
+  uniforms: {},             // Three.JS style Uniform variables (thanks Mr. Doob!)
+  shaderFile: ""            /* REQUIRED: String path to HTML file within modules directory 
+                               with shader script tags */
 };
 ```
 
@@ -60,16 +61,16 @@ The Vertex Shader:
 
 ```HTML
 <script id="vertexshader" type="x-shader/x-vertex">
-	varying vec2 Vertex_UV;
-	attribute vec2 a_position, a_texCoord;
-	uniform vec2 u_resolution;
-	void main() {
-		vec2 zeroToOne = a_position / u_resolution;
-		vec2 zeroToTwo = zeroToOne * 2.0;
-		vec2 clipSpace = zeroToTwo - 1.0;
-		gl_Position = vec4(clipSpace * vec2(1, -1), 0, 1);
-		Vertex_UV = a_texCoord;
-	}
+  varying vec2 Vertex_UV;
+  attribute vec2 a_position, a_texCoord;
+  uniform vec2 u_resolution;
+  void main() {
+    vec2 zeroToOne = a_position / u_resolution;
+    vec2 zeroToTwo = zeroToOne * 2.0;
+    vec2 clipSpace = zeroToTwo - 1.0;
+    gl_Position = vec4(clipSpace * vec2(1, -1), 0, 1);
+    Vertex_UV = a_texCoord;
+  }
 </script>
 ```
 
@@ -77,12 +78,12 @@ The Fragment Shader:
 
 ```HTML
 <script id="fragmentshader" type="x-shader/x-fragment">
-	precision mediump float;
-	uniform sampler2D u_modVCanvas;
-	varying vec2 Vertex_UV;
-	void main() {
-		gl_FragColor = texture2D(u_modVCanvas, Vertex_UV);
-	}
+  precision mediump float;
+  uniform sampler2D u_modVCanvas;
+  varying vec2 Vertex_UV;
+  void main() {
+    gl_FragColor = texture2D(u_modVCanvas, Vertex_UV);
+  }
 </script>
 
 ```
@@ -95,9 +96,9 @@ You may either add controls one by one such as:
 
 ```JavaScript
 constructor() {
-	super(settings);
-	
-	this.add(new modV.CheckboxControl(controlSettings));
+  super(settings);
+  
+  this.add(new modV.CheckboxControl(controlSettings));
 }
 ```
 
@@ -105,12 +106,12 @@ Or use an array:
 
 ```JavaScript
 constructor() {
-	super(settings);
+  super(settings);
 
-	var controls = [];
-	controls.push(new modV.CheckboxControl(controlSettings));
-	controls.push(new modV.RangeControl(otherControlSettings));
-	this.add(controls);
+  const controls = [];
+  controls.push(new modV.CheckboxControl(controlSettings));
+  controls.push(new modV.RangeControl(otherControlSettings));
+  this.add(controls);
 }
 ```
 For more information on modV Controls, please check out the Controls page.
