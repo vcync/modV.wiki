@@ -3,11 +3,11 @@
 A Text Control adds a HTML Input to a Module's generated control panel.
 
 ```JavaScript
-var TextControl = new modV.TextControl({
-	variable: 'message', 		// String: local variable to write input value to
-    label: 'Type something',	// String: label for control
-    default: 'modV' 			/* (optional) String: initiates local variable within Module
-    							   (in this case "this.message") */
+const TextControl = new modV.TextControl({
+  variable: 'message',      // String: local variable to write input value to
+  label: 'Type something',  // String: label for control
+  default: 'modV'           /* (optional) String: initiates local variable within Module
+                                 (in this case "this.message") */
 });
 ```
 
