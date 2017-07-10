@@ -8,21 +8,21 @@ To create a module using Module2D, we must first initialise a new instance
 
 ```JavaScript
 class myModule extends modV.Module2D {
-	constructor() {
-		super(settings);
-	}
+  constructor() {
+    super(settings);
+  }
 
-	init() {
+  init() {
 
-	}
+  }
 
-	resize() {
+  resize() {
 
-	}
+  }
 
-	draw() {
+  draw() {
 
-	}
+  }
 }
 ```
 
@@ -34,15 +34,15 @@ We must provide the Module info.
 
 ```JavaScript
 settings.info = {
-	name: 'My Module',			// Name of the Module
-	author: '2xAA', 			// Author of Module
-	version: 0.1, 				// Version of Module
-	meyda: [], 					// Audio features
-	previewWithOutput: false 	// Show Gallery preview with current output mixed or not
-	scripts: []					/* Array of String paths to JS files your module requires.
-								   This delays the registering of the module until all
-								   external scripts are loaded. These scripts are not
-								   sandboxed, so be selective with the files you load in */
+  name: 'My Module',        // Name of the Module
+  author: '2xAA',           // Author of Module
+  version: 0.1,             // Version of Module
+  meyda: [],                // Audio features
+  previewWithOutput: false  // Show Gallery preview with current output mixed or not
+  scripts: []               /* Array of String paths to JS files your module requires.
+                               This delays the registering of the module until all
+                               external scripts are loaded. These scripts are not
+                               sandboxed, so be selective with the files you load in */
 };
 ```
 
@@ -63,11 +63,11 @@ The draw function is passed 8 arguments:
 
 ```JavaScript
 draw(canvas, ctx, video, features, meyda, delta, bpm, kick) {
-	// Example code
-	var size = features['rms'] * 10 * this.intensity;
-	var position = (canvas.width / 2) - (width/2);
-	ctx.fillRect(position, position, size, size);
-	ctx.fill(this.currentColor);
+  // Example code
+  const size = features['rms'] * 10 * this.intensity;
+  const position = (canvas.width / 2) - (width/2);
+  ctx.fillRect(position, position, size, size);
+  ctx.fill(this.currentColor);
 };
 
 ```
@@ -83,9 +83,9 @@ The init function is passed 1 argument:
 
 ```JavaScript
 init(canvas) {
-	// Example code
-	this.intensity = 15;
-	this.currentColor = "red";
+  // Example code
+  this.intensity = 15;
+  this.currentColor = "red";
 };
 ```
 
@@ -100,7 +100,7 @@ The init function is passed 1 argument:
 
 ```JavaScript
 resize(canvas) {
-	// ...resize code
+  // ...resize code
 };
 ```
 
@@ -112,9 +112,9 @@ You may either add controls one by one such as:
 
 ```JavaScript
 constructor() {
-	super(settings);
-	
-	this.add(new modV.CheckboxControl(controlSettings));
+  super(settings);
+
+  this.add(new modV.CheckboxControl(controlSettings));
 }
 ```
 
@@ -122,12 +122,12 @@ Or use an array:
 
 ```JavaScript
 constructor() {
-	super(settings);
+  super(settings);
 
-	var controls = [];
-	controls.push(new modV.CheckboxControl(controlSettings));
-	controls.push(new modV.RangeControl(otherControlSettings));
-	this.add(controls);
+  const controls = [];
+  controls.push(new modV.CheckboxControl(controlSettings));
+  controls.push(new modV.RangeControl(otherControlSettings));
+  this.add(controls);
 }
 ```
 For more information on modV Controls, please check out the Controls page.
@@ -138,10 +138,9 @@ You may add your own custom functions to the class.
 Check out the [Balls Module](https://github.com/2xAA/modV/blob/master/modules/Ball.js) for a good example of this.
 
 ```JavaScript
-
-	customFunction() {
-		alert("I'm a custom function.");
-	}
+  customFunction() {
+    alert("I'm a custom function.");
+  }
 ```
 
 ### Register Module
