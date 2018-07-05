@@ -1,11 +1,15 @@
 ```JavaScript
-import store from '@/../store';
 import controlPanelComponent from './ControlPanel';
+import galleryTabComponent from './Gallery';
+import store from './store'; // the store module for the plugin
 
 
 export default {
-  name: 'Module Name',
+  name: 'Plugin Name',
   controlPanelComponent,
+  galleryTabComponent,
+  store,
+  storeName: 'myAwesomeStoreName', // optional: if not set, the plugin name will be converted to camelCase  
 
   /**
    * Resize method
@@ -17,11 +21,9 @@ export default {
   },
 
   /**
-   * Only called when added as a Vue plugin,
-   * this must be registered with vue before modV
-   * to use vuex or vue
+   * Only called when added to modV.
    */
-  install(Vue, args = {}) {
+  install(Vue, store) {
     // Vue.component(controlPanelComponent.name, controlPanelComponent);
 
     store.subscribe((mutation) => {
@@ -29,13 +31,6 @@ export default {
         
       }
     });
-  },
-
-  /**
-   * Only called when added to modV.
-   */
-  modvInstall() {
-    
   },
 
   /* process
