@@ -11,9 +11,3 @@
 * [PaletteControl](https://github.com/2xAA/modV/wiki/PaletteControl)
 * [RangeControl](https://github.com/2xAA/modV/wiki/RangeControl)
 * [TextControl](https://github.com/2xAA/modV/wiki/TextControl)
-
-## UI Reference
-(in progress)
-
-## Examples
-(in progress)
