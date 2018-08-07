@@ -44,27 +44,25 @@ export default {
      * @param{any} data - the previously saved data
      */
     load(data) {
-      const { assignments } = data;
-
-      Object.keys(assignments).forEach((assignmentKey) => {
-        store.commit('midiAssignment/setAssignment', {
-          key: assignmentKey,
-          value: assignments[assignmentKey],
-        });
-
-        // do something with devices (currently not used)
-      });
+      
     },
   },
 
   pluginData: {
-    // save to be called on Plugin Store action
+   /**
+     * Save plugin data to a project
+     */
     save() {
       return {
         data: 'to save',
       };
     },
-
+    
+    /**
+     * Load saved data from data saved to a project.
+     * 
+     * @param{any} data - the previously saved data
+     */
     load(data) {
       console.log('data loaded', data.data === 'to save');
     },
