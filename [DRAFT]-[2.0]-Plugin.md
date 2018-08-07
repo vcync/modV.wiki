@@ -10,7 +10,66 @@ export default {
   galleryTabComponent,
   store,
   storeName: 'myAwesomeStoreName', // optional: if not set, the plugin name will be converted to camelCase  
+  
+  /**
+   * Called when plugin is enabled
+   */
+  on() {
+  
+  },
 
+  /**
+   * Called when plugin is disabled
+   */
+  off() {
+  
+  },
+  
+  presetData: {
+    /**
+     * Data to save to a preset
+     */
+    save() {
+      const { assignments, devices } = store.state.midiAssignment;
+
+      return {
+        assignments,
+        devices,
+      };
+    },
+    
+    /**
+     * Saved plugin data loaded from a previously saved preset
+     * 
+     * @param{any} data - the previously saved data
+     */
+    load(data) {
+      const { assignments } = data;
+
+      Object.keys(assignments).forEach((assignmentKey) => {
+        store.commit('midiAssignment/setAssignment', {
+          key: assignmentKey,
+          value: assignments[assignmentKey],
+        });
+
+        // do something with devices (currently not used)
+      });
+    },
+  },
+
+  pluginData: {
+    // save to be called on Plugin Store action
+    save() {
+      return {
+        data: 'to save',
+      };
+    },
+
+    load(data) {
+      console.log('data loaded', data.data === 'to save');
+    },
+  },
+  
   /**
    * Resize method
    *
