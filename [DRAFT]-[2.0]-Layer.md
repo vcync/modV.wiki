@@ -1,77 +1,49 @@
 As I write the 2.0 Plugin and Module formats, I feel Layers also update to a loose Object structure.
 
 ```JavaScript
-{
   /**
-   * Name of the Layer
-   * @type {String}
-   */
-  name: 'Layer',
-
-  /**
-   * Position of the Layer
-   * @type {Number}
-   */
-  position: 0,
-
-  /**
-   * The draw order of the Modules contained within the Layer
-   * @type {Array}
-   */
-  modules: [
-    'Module Name',
-    'Another Module Name',
-    'Waveform',
-  ],
-
-  /**
-   * Indicates whether the Layer should be drawn
-   * @type {Boolean}
-   * @name Layer#enabled
-   */
-  enabled: true,
-
-  /**
-   * The level of opacity, between 0 and 1, the Layer should be muxed at
-   * @type {Number}
-   * @name Layer#alpha
-   */
-  alpha: 1,
-
-  /**
-   * Indicates whether the Layer should inherit from another Layer at redraw
-   * @type {Boolean}
-   * @name Layer#inherit
-   */
-  inherit: true,
-
-  /**
-   * The target Layer to inherit from, -1 being the previous Layer in modV#layers,
-   * 0-n being the index of another Layer within modV#layers
-   * @type {Number}
-   * @name Layer#inheritFrom
-   */
-  inheritFrom: -1,
-
-  /**
-   * Indicates whether the Layer should render using pipeline at redraw
-   * @type {Boolean}
-   * @name Layer#pipeline
-   */
-  pipeline: false,
-
-  /**
-   * Indicates whether the Layer should clear before redraw
-   * @type {Boolean}
-   * @name Layer#clearing
-   */
-  clearing: false,
-
-  /**
-   * The {@link Blendmode} the Layer muxes with
-   * @type {String}
-   * @name Layer#compositeOperation
-   */
-  compositeOperation: 'normal',
-}
+   * @typedef {Object} Layer
+   * @property {String}  name                   Name of the Layer
+   * @property {Number}  position               Position of the Layer
+   * @property {Array}   modules                The draw order of the Modules contained within the Layer
+   * @property {Boolean} enabled                Indicates whether the Layer should be drawn
+   * @property {Number}  alpha                  The level of opacity, between 0 and 1, the Layer should
+   *                                            be muxed at
+   * @property {Boolean} inherit                Indicates whether the Layer should inherit from another
+   *                                            Layer at redraw
+   * @property {Number}  inheritFrom            The target Layer to inherit from, -1 being the previous
+   *                                            Layer in modV#layers, 0-n being the index of another Layer
+   *                                            within modV#layers
+   * @property {Boolean} pipeline               Indicates whether the Layer should render using pipeline
+   *                                            at redraw
+   * @property {Boolean} clearing               Indicates whether the Layer should clear before redraw
+   * @property {String}  compositeOperation     The {@link Blendmode} the Layer muxes with
+   *
+   * @example
+   * const Layer = {
+   *   name: 'Layer',
+   * 
+   *   position: 0,
+   * 
+   *   modules: [
+   *     'Module Name',
+   *     'Another Module Name',
+   *     'Waveform',
+   *   ],
+   * 
+   *   enabled: true,
+   * 
+   *   alpha: 1,
+   * 
+   *   inherit: true,
+   * 
+   *   inheritFrom: -1,
+   * 
+   *   pipeline: false,
+   * 
+   *   clearing: false,
+   * 
+   *   compositeOperation: 'normal',
+   * };
+   **/
 ```
