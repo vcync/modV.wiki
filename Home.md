@@ -6,6 +6,7 @@
 * The future of modV
 * [modV 3 documentation (alpha)](https://modv.vcync.gl/v3/guide/)
 * [Meetings](https://github.com/vcync/modV/wiki/meetings)
+* [Release](https://github.com/vcync/modV/wiki/Release
 
 ---
 
