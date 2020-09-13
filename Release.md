@@ -8,5 +8,5 @@ To create a release:
     * If still in alpha/beta please check the prerelease checkbox
     * Use the command `git log --graph --pretty=format:'%s' --abbrev-commit` to find all changes in main from the last release (search for `chore(release): bumps version to x.x.x` and copy all messages since then into the release notes)
 4. Publish release
-    * Tag is published with the release
+    * Tag is created with the release
 5. Travis automatically runs when tags are created. electron-builder will publish artefacts to GitHub
